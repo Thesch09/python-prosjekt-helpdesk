@@ -20,7 +20,7 @@ def overview(liste, search = "", skipTags = False):
         for case in liste:
             for keyword in split:
                 if keyword in case.tags:
-                    print(f"{case.name}: Funnet med tags")
+                    print(f"{case.name}: {case.displayInfo()}")
                     tagsNotFound = False
                     break
 
@@ -32,9 +32,11 @@ def overview(liste, search = "", skipTags = False):
                 if letter != " ":
                     nameLetters.append(letter.lower())
             for letter in searchLetters:
-                if letter in nameLetters:
-                    print(f"{case.name}: Funnet med bokstaver")
+                if letter not in nameLetters:
                     break
+            else:
+                print(f"{case.name}: {case.displayInfo()}")
+                    
 
     if skipTags:
         return "search skiptags funket"
