@@ -1,5 +1,8 @@
+saker = []
+
 class SakLager:
     def __init__(self, name = str, desc= str, reporter = str, when = list, type = str):
+        saker.append(self)
         self.name = name
         self.desc = desc
         self.reporter = reporter

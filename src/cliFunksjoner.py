@@ -1,4 +1,4 @@
-def overview(liste, search = ""):
+def overview(liste, search = "", skipTags = False):
     # Del searchet i biter
     if search != "":
         split = search.split(" ")
@@ -16,12 +16,13 @@ def overview(liste, search = ""):
 
     # Sjekk for tags
     tagsNotFound = True
-    for case in liste:
-        for keyword in split:
-            if keyword in case.tags:
-                print(f"{case.name}: Funnet med tags")
-                tagsNotFound = False
-                break
+    if not skipTags:
+        for case in liste:
+            for keyword in split:
+                if keyword in case.tags:
+                    print(f"{case.name}: Funnet med tags")
+                    tagsNotFound = False
+                    break
 
     # Hvis ingen tags ble funnet, sjekk bokstaver
     if tagsNotFound:
@@ -35,4 +36,6 @@ def overview(liste, search = ""):
                     print(f"{case.name}: Funnet med bokstaver")
                     break
 
+    if skipTags:
+        return "search skiptags funket"
     return "search funket"
