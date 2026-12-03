@@ -22,7 +22,7 @@ def lagSak(name = str, desc= str, reporter = str, when = list, type = str, prior
                             ("Enda en ny Sak", "Dette er enda en sak.", "Jane Sak", [27, 11, 2026], "Lapp", 3, "Lagde ny sak")
                          ])
 def test_lagSak(name, desc, reporter, when, type, priority, expect):
-    assert lagSak(name, desc, reporter, when, type, priority) == expect, "Feil i calcDist. Kanskje speed ikke blir ganget med hours"
+    assert lagSak(name, desc, reporter, when, type, priority) == expect
 
 @pytest.mark.parametrize("search, skip, expect",
                          [
@@ -32,3 +32,22 @@ def test_lagSak(name, desc, reporter, when, type, priority, expect):
                          ])
 def test_overview(search, skip, expect):
     assert overview(saker, search, skip) == expect
+
+def test_losSak():
+    assert johnSak.losSak() == "Løste saken"
+
+# Den neste testen eksisterer kun på grunn av at skuddår eksisterer
+def delPaa4(num):
+    if num % 4 == 0:
+        return "ja"
+    return "nei"
+
+@pytest.mark.parametrize("num, expect",
+                         [
+                           (4, "ja"),
+                           (2028, "ja"),
+                           (3, "nei"),
+                           (2026, "nei")
+                         ])
+def test_kanDetDelesMed4(num, expect): # The award loosing spinoff to Is it Cake?
+    assert delPaa4(num) == expect
