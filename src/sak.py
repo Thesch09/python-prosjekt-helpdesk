@@ -24,30 +24,6 @@ class AapenSak(SakLager):
     def displayInfo(self):
         return "Dette er en åpen sak"
 
-    def sjekkDato(self, liste):
-        # Måneden sjekkes først fordi 1) det er enklere å finne ut, 2) måneden er nødvendig for dagen
-        # År trengs ikke å sjekkes
-        if liste[1] > 12:
-            return "Måneden er for lav"
-        if liste[1] < 1:
-            return "Måneden er for lav"
-
-        # Dag < 1 først fordi ingen måneder har mindre enn 1 dag
-        if liste[0] < 1:
-            return "Dagen er for lav"
-        if liste[1] in [1,3,5,7,8,10,12]:
-            if liste[0] > 31:
-                return "Dagen er for høy i forhold til måneden"
-        elif liste[1] != 2:
-            if liste[0] > 30:
-                return "Dagen er for høy i forhold til måneden"
-        elif liste[2] % 4 == 0:
-            if liste[0] > 29:
-                return "Dagen er for høy i forhold til måneden"
-        else:
-            if liste[0] > 28:
-                return "Dagen er for høy i forhold til måneden"
-
     def losSak(self):
         while True: # Lag løst dato
             lostList = [input("Når ble saken løst? (dag, nummer)\n"), input("Når ble saken løst? (måned, nummer)\n"), input("Når ble saken løst? (år, nummer)\n")]
@@ -65,16 +41,18 @@ class AapenSak(SakLager):
                 continue
 
             # Sjekk om dag/måned er større/mindre enn de kan være
-            if self.sjekkDato(lostList) in ["Måneden er for lav", "Dagen er for lav", "Dagen er for høy i forhold til måneden"]:
+            dateChecked = sjekkDato(lostList)
+            if dateChecked in ["Måneden er for lav", "Dagen er for lav", "Dagen er for høy i forhold til måneden"]:
+                print(dateChecked)
                 continue
             
-            print(f"Ser dette riktig ut? {lostList[0]}.{lostList[1]}.{lostList[2]}")
+            print(f"Ser dette riktig ut? '{lostList[0]}.{lostList[1]}.{lostList[2]}'")
             if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
                 break
 
         while True: # Hva var løsningen?
             losning = input("Hvordan ble det løst?\n")
-            print(f"Ser dette riktig ut? {losning}")
+            print(f"Ser dette riktig ut? '{losning}'")
             if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
                 break
 
@@ -92,8 +70,48 @@ class LostSak(SakLager):
     def displayInfo(self):
         return "Denne saken er løst"
 
+def sjekkDato(liste):
+    # Måneden sjekkes først fordi 1) det er enklere å finne ut, 2) måneden er nødvendig for dagen
+    # År trengs ikke å sjekkes
+    if liste[1] > 12:
+        return "Måneden er for høy"
+    if liste[1] < 1:
+        return "Måneden er for lav"
+
+    # Dag < 1 først fordi ingen måneder har mindre enn 1 dag
+    if liste[0] < 1:
+        return "Dagen er for lav"
+    if liste[1] in [1,3,5,7,8,10,12]:
+        if liste[0] > 31:
+            return "Dagen er for høy i forhold til måneden"
+    elif liste[1] != 2:
+        if liste[0] > 30:
+            return "Dagen er for høy i forhold til måneden"
+    elif liste[2] % 4 == 0:
+        if liste[0] > 29:
+            return "Dagen er for høy i forhold til måneden"
+    else:
+        if liste[0] > 28:
+            return "Dagen er for høy i forhold til måneden"
+
 def registrerSak():
-    name = input("Hva er problemet kjapt?\n")
-    desc = input("Forklar hva problemet er?\n")
+    while True:
+        name = input("Hva er problemet?\n")
+        if len(name) < 1:
+            print("Navnet er for kort")
+        elif len(name) > 26:
+            print("Navnet er for langt")
+        else:
+            break
+    while True:
+        desc = input("Forklar hva problemet er og hvordan det skjedde.\n")
+        if len(desc) < 26:
+            print("Beskrivelsen er for kort")
+        elif len(desc) > 4000:
+            print("Beskrivelsen er for lang")
+        else:
+            break
     reporter = input("Hvem raporterte problemet?\n")
-    typeSak = input("Hvor viktig er det at dette blir fikset?\n")
+    when = input("Når ble problemet raportert?\n")
+    typesak = input("Hvem raporterte problemet?\n")
+    priority = input("Hvor viktig er det at dette blir fikset?\n")
