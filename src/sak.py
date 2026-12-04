@@ -96,51 +96,95 @@ def sjekkDato(liste):
             return "Dagen er for høy i forhold til måneden"
 
 def registrerSak():
-    while True: # Navn på saken
-        name = input("Hva er problemet?\n")
-        testetInput = confirmInput(1, 25, "Navnet er for kort", "Navnet er for langt", name)
-        if testetInput == "No problem here": # This is an EarthBound reference
-            break
-        print(testetInput)
-
-    while True: # Beskrivelse av saken
-        desc = input("Forklar hva problemet er og hvordan det skjedde.\n")
-        testetInput = confirmInput(25, 4000, "Beskrivelsen er for kort", "Beskrivelsen er for langt", desc)
-        if testetInput == "No problem here": # This is an EarthBound reference
-            break
-        print(testetInput)
-
-    while True: # Navn på den som raporterte problemet
-        reporter = input("Hvem raporterte problemet?\n")
-        testetInput = confirmInput(1, 100, "Navnet er for kort", "Navnet er for langt", reporter)
-        if testetInput == "No problem here": # This is an EarthBound reference
-            break
-        print(testetInput)
 
     while True:
-        when = [input("Når ble saken løst? (dag, nummer)\n"), input("Når ble saken løst? (måned, nummer)\n"), input("Når ble saken løst? (år, nummer)\n")]
-        # Sjekk at det er heltall
-        notWhole = False
-        for i, datePart in enumerate(when):
-            try:
-                when[i] = int(datePart)
-            except:
-                print(f"'{datePart}' er ikke et heltall")
-                notWhole = True
+        while True: # Navn på saken
+            name = input("Hva er problemet?\n")
+            testetInput = confirmInput(1, 25, "Navnet er for kort", "Navnet er for langt", name)
+            if testetInput == "No problem here": # This is an EarthBound reference
+                print(f"Ser dette riktig ut? '{name}'")
+                if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
+                    break
+            print(testetInput)
+
+        while True: # Beskrivelse av saken
+            desc = input("Forklar hva problemet er og hvordan det skjedde.\n")
+            testetInput = confirmInput(25, 4000, "Beskrivelsen er for kort", "Beskrivelsen er for langt", desc)
+            if testetInput == "No problem here": # This is an EarthBound reference
+                print(f"Ser dette riktig ut? '{desc}'")
+                if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
+                    break
+            print(testetInput)
+
+        while True: # Navn på den som raporterte problemet
+            reporter = input("Hvem raporterte problemet?\n")
+            testetInput = confirmInput(1, 100, "Navnet er for kort", "Navnet er for langt", reporter)
+            if testetInput == "No problem here": # This is an EarthBound reference
+                print(f"Ser dette riktig ut? '{reporter}'")
+                if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
+                    break
+            print(testetInput)
+
+        while True: # Få raporteringstiden fra bruker. Nesten 1:1 kopi av den i losSak i AapenSak
+            when = [input("Når ble saken raportert? (dag, nummer)\n"), input("Når ble saken raportert? (måned, nummer)\n"), input("Når ble saken raportert? (år, nummer)\n")]
+            # Sjekk at det er heltall
+            notWhole = False
+            for i, datePart in enumerate(when):
+                try:
+                    when[i] = int(datePart)
+                except:
+                    print(f"'{datePart}' er ikke et heltall")
+                    notWhole = True
+                    break
+            if notWhole:
+                continue
+
+            # Sjekk om dag/måned er større/mindre enn de kan være
+            dateChecked = sjekkDato(when)
+            if dateChecked in ["Måneden er for lav", "Dagen er for lav", "Dagen er for høy i forhold til måneden"]:
+                print(dateChecked)
+                continue
+
+            print(f"Ser dette riktig ut? '{when[0]}.{when[1]}.{when[2]}'")
+            if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
                 break
-        if notWhole:
-            continue
 
-        # Sjekk om dag/måned er større/mindre enn de kan være
-        dateChecked = sjekkDato(when)
-        if dateChecked in ["Måneden er for lav", "Dagen er for lav", "Dagen er for høy i forhold til måneden"]:
-            print(dateChecked)
-            continue
+        while True: # Typen på saken
+            typesak = input("Hva slags type sak er det?\n")
+            testetInput = confirmInput(1, 50, "Svaret er for kort", "Svaret er for langt", typesak)
+            if testetInput == "No problem here": # This is an EarthBound reference
+                print(f"Ser dette riktig ut? '{typesak}'")
+                if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
+                    break
+            print(testetInput)
 
-        print(f"Ser dette riktig ut? '{when[0]}.{when[1]}.{when[2]}'")
+        while True: # Navn på den som raporterte problemet
+            priority = input("Hvor viktig er det at dette blir fikset? 0 (ikke viktig i det hele tatt) til 5 (VELDIG viktig)\n")
+            testetInput = confirmInput(1, 1, "Tallet er for kort", "Tallet er for langt", priority)
+            if testetInput == "No problem here": # This is an EarthBound reference
+                try:
+                    priority = int(priority)
+                except ValueError:
+                    print(f"'{priority}' er ikke et helt tall")
+                    continue
+                if priority < 0:
+                    print(f"'{priority}' er mindre enn null")
+                    continue
+                elif priority > 5:
+                    print(f"'{priority}' er mer enn fem")
+                    continue
+                print(f"Ser dette riktig ut? '{priority}'")
+                if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
+                    break
+            print(testetInput)
+
+
+        print(f"Ser dette riktig ut?")
+        print(f"Problem: {name}")
+        print(f"Innmelder: {reporter}")
+        print(f"Prioritet: {priority}")
+        print(desc)
+        print(f"{when[0]}.{when[1]}.{when[2]}")
+        print(f"Type: {typesak}")
         if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
             break
-
-    when = input("Når ble problemet raportert?\n")
-    typesak = input("Hvem raporterte problemet?\n")
-    priority = input("Hvor viktig er det at dette blir fikset?\n")
