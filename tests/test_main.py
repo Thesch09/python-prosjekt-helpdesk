@@ -4,7 +4,7 @@ import pytest
 sys.path.insert(1, r"src/")
 
 from sak import AapenSak, saker
-from cliFunksjoner import overview
+from cliFunksjoner import overview, confirmInput
 johnSak = AapenSak("Ny Sak", "Dette er en sak.", "John Sak", [27, 11, 2026], "Lapp", 0)
 janeSak = AapenSak("En til Sak", "Dette er en til sak.", "Jane Sak", [27, 11, 2026], "Lapp", 5)
 
@@ -51,3 +51,13 @@ def delPaa4(num):
                          ])
 def test_kanDetDelesMed4(num, expect): # The award loosing spinoff to Is it Cake?
     assert delPaa4(num) == expect
+
+@pytest.mark.parametrize("userInput, expect",
+                         [
+                             ("E", "No problem here"),
+                             ("", "FK"),
+                             ("1234567890", "No problem here"),
+                             ("elvelvelvel", "FL")
+                         ])
+def test_confirmInput(userInput, expect):
+    assert confirmInput(1, 10, "FK", "FL", userInput) == expect

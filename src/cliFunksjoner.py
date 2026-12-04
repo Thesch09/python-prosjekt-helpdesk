@@ -41,3 +41,11 @@ def overview(liste, search = "", skipTags = False):
     if skipTags:
         return "search skiptags funket"
     return "search funket"
+
+def confirmInput(minLetters, maxLetters, minText, maxText, userInput):
+    if len(userInput) < minLetters:
+        return minText
+    if len(userInput) > maxLetters:
+        return maxText
+    return "No problem here" # This is an EarthBound reference
+    
