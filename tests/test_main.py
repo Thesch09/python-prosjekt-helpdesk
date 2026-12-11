@@ -4,13 +4,13 @@ import pytest
 sys.path.insert(1, r"src/")
 
 from sak import AapenSak, saker, registrerSak
-from cliFunksjoner import overview, confirmInput, wrapText
+from cliFunksjoner import overview, confirmInput, wrapText, looksRight
 johnSak = AapenSak("Ny Sak", "Dette er en sak.", "John Sak", [27, 11, 2026], "Lapp", 0)
 janeSak = AapenSak("En til Sak", "Dette er en til sak.", "Jane Sak", [27, 11, 2026], "Lapp", 5)
 
 print()
 print(overview(saker, "yn"))
-registrerSak()
+#registrerSak()
 
 def lagSak(name = str, desc= str, reporter = str, when = list, type = str, priority = int):
     janeSak = AapenSak(name, desc, reporter, when, type, priority)
@@ -36,6 +36,9 @@ def test_overview(search, skip, expect):
 
 def test_losSak():
     assert johnSak.losSak() == "Løste saken"
+
+def test_startSak():
+    assert janeSak.startSak() == "Denne saken er nå under arbeid"
 
 # Den neste testen eksisterer kun på grunn av at skuddår eksisterer
 def delPaa4(num):
@@ -70,3 +73,14 @@ def test_confirmInput(userInput, expect):
                          ])
 def test_textWrap(text, wraplimit, expect):
     assert wrapText(text, wraplimit, True) == expect
+
+@pytest.mark.parametrize("userInput, testInput, expect",
+                         [
+                             ("The Bee Movie", "ja", "cont"),
+                             ("Lorem Ipsum", "yes", "cont"),
+                             ("Loss", "y", "cont"),
+                             ("John Correct", "", "cont"),
+                             ("Balthazar Incorrect", "nada", "resetaroony")
+                         ])
+def test_ifItLooksRight(userInput, testInput, expect):
+    assert looksRight(userInput, True, testInput) == expect

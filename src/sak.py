@@ -1,4 +1,4 @@
-from cliFunksjoner import confirmInput, wrapText
+from cliFunksjoner import confirmInput, wrapText, looksRight
 
 saker = []
 
@@ -46,20 +46,26 @@ class AapenSak(SakLager):
             if dateChecked in ["Måneden er for lav", "Dagen er for lav", "Dagen er for høy i forhold til måneden"]:
                 print(dateChecked)
                 continue
-            
-            print(f"Ser dette riktig ut? '{lostList[0]}.{lostList[1]}.{lostList[2]}'")
-            if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
+
+            if looksRight(f"{lostList[0]}.{lostList[1]}.{lostList[2]}") == "cont":
                 break
 
         while True: # Hva var løsningen?
-            losning = input("Hvordan ble det løst?\n")
-            print(f"Ser dette riktig ut? '{losning}'")
-            if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
-                break
+            losning = input("Hvordan ble det løst?\n").strip()
+            testetInput = confirmInput(25, 4000, "Løsningen er for kort", "Løsningen er for langt", losning)
+            if testetInput == "No problem here": # This is an EarthBound reference
+                if looksRight(losning) == "cont":
+                    break
+            else:
+                print(testetInput)
 
         nySak = LostSak(self.name, self.desc, self.reporter, self.when, self.type, self.priority, lostList, losning)
         saker.remove(self)
         return "Løste saken"
+
+    def startSak(self):
+        self.status = "under arbeid"
+        return "Denne saken er nå under arbeid"
 
 class LostSak(SakLager):
     def __init__(self, name = str, desc = str, reporter = str, when = list, type = str, priority = int, lostTid = list, losning = str):
@@ -102,8 +108,7 @@ def registrerSak():
             name = input("Hva er problemet?\n").strip()
             testetInput = confirmInput(1, 25, "Navnet er for kort", "Navnet er for langt", name)
             if testetInput == "No problem here": # This is an EarthBound reference
-                print(f"Ser dette riktig ut? '{name}'")
-                if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
+                if looksRight(name) == "cont":
                     break
             else:
                 print(testetInput)
@@ -112,8 +117,7 @@ def registrerSak():
             desc = input("Forklar hva problemet er og hvordan det skjedde.\n").strip()
             testetInput = confirmInput(25, 4000, "Beskrivelsen er for kort", "Beskrivelsen er for langt", desc)
             if testetInput == "No problem here": # This is an EarthBound reference
-                print(f"Ser dette riktig ut? '{desc}'")
-                if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
+                if looksRight(desc) == "cont":
                     break
             else:
                 print(testetInput)
@@ -122,8 +126,7 @@ def registrerSak():
             reporter = input("Hvem raporterte problemet?\n").strip()
             testetInput = confirmInput(1, 100, "Navnet er for kort", "Navnet er for langt", reporter)
             if testetInput == "No problem here": # This is an EarthBound reference
-                print(f"Ser dette riktig ut? '{reporter}'")
-                if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
+                if looksRight(reporter) == "cont":
                     break
             else:
                 print(testetInput)
@@ -148,17 +151,15 @@ def registrerSak():
                 print(dateChecked)
                 continue
 
-            print(f"Ser dette riktig ut? '{when[0]}.{when[1]}.{when[2]}'")
-            if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
-                break
+            if looksRight(f"{when[0]}.{when[1]}.{when[2]}") == "cont":
+                    break
 
         while True: # Typen på saken
             typesak = input("Hva slags type sak er det?\n(typene er: annet, internett, strøm og skjerm)\n").strip()
             testetInput = confirmInput(1, 50, "Svaret er for kort", "Svaret er for langt", typesak)
             if testetInput == "No problem here": # This is an EarthBound reference
                 if typesak.lower() in ["annet", "internett", "strøm", "skjerm"]:
-                    print(f"Ser dette riktig ut? '{typesak}'")
-                    if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
+                    if looksRight(typesak) == "cont":
                         break
                 else:
                     print("Ukjent type")
@@ -181,7 +182,7 @@ def registrerSak():
                     print(f"'{priority}' er mer enn fem")
                     continue
                 print(f"Ser dette riktig ut? '{priority}'")
-                if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
+                if looksRight(priority) == "cont":
                     break
             else:
                 print(testetInput)

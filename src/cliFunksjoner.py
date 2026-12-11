@@ -58,4 +58,40 @@ def confirmInput(minLetters, maxLetters, minText, maxText, userInput):
     if len(userInput) > maxLetters:
         return maxText
     return "No problem here" # This is an EarthBound reference
+
+def looksRight(userInput, testMode = False, testInput = None):
+    if testMode:
+        if testInput in ["ja", "yes", "y", ""]:
+            return "cont"
+        return "resetaroony"  
     
+    print(f"Ser dette riktig ut? '{userInput}'")
+    if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
+        return "cont"
+    return "resetaroony"
+
+def sortedSearch(listo):
+    newList = []
+    doneList = []
+    for sak in listo:
+        if sak.status == "løst":
+            if len(doneList) == 0:
+                doneList.append(sak)
+            else:
+                for i, item in enumerate(doneList):
+                    if item.priority <= sak.priority:
+                        doneList.insert(i, sak)
+                        break
+                else:
+                    doneList.append(sak)
+            continue
+
+        if len(newList) == 0:
+            newList.append(sak)
+        else:
+            for i, item in enumerate(newList):
+                if item.priority <= sak.priority:
+                    newList.insert(i, sak)
+                    break
+            else:
+                newList.append(sak)
