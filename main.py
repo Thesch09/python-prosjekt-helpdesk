@@ -1,0 +1,1 @@
+# Theodor Schaathun bruker ikke AI/KI. Professionals have standards /lh

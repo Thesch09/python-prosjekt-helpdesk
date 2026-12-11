@@ -1,3 +1,13 @@
+import textwrap
+
+def wrapText(text, wraplimit, testMode = False):
+    if testMode:
+        print(textwrap.fill(text, wraplimit))
+        if len(text) > wraplimit:
+            return "YOUR        LONG"
+        return ":) tootoo"
+    return textwrap.fill(text, wraplimit)
+
 def overview(liste, search = "", skipTags = False):
     # Del searchet i biter
     if search != "":

@@ -1,4 +1,4 @@
-from cliFunksjoner import confirmInput
+from cliFunksjoner import confirmInput, wrapText
 
 saker = []
 
@@ -99,34 +99,37 @@ def registrerSak():
 
     while True:
         while True: # Navn på saken
-            name = input("Hva er problemet?\n")
+            name = input("Hva er problemet?\n").strip()
             testetInput = confirmInput(1, 25, "Navnet er for kort", "Navnet er for langt", name)
             if testetInput == "No problem here": # This is an EarthBound reference
                 print(f"Ser dette riktig ut? '{name}'")
                 if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
                     break
-            print(testetInput)
+            else:
+                print(testetInput)
 
         while True: # Beskrivelse av saken
-            desc = input("Forklar hva problemet er og hvordan det skjedde.\n")
+            desc = input("Forklar hva problemet er og hvordan det skjedde.\n").strip()
             testetInput = confirmInput(25, 4000, "Beskrivelsen er for kort", "Beskrivelsen er for langt", desc)
             if testetInput == "No problem here": # This is an EarthBound reference
                 print(f"Ser dette riktig ut? '{desc}'")
                 if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
                     break
-            print(testetInput)
+            else:
+                print(testetInput)
 
         while True: # Navn på den som raporterte problemet
-            reporter = input("Hvem raporterte problemet?\n")
+            reporter = input("Hvem raporterte problemet?\n").strip()
             testetInput = confirmInput(1, 100, "Navnet er for kort", "Navnet er for langt", reporter)
             if testetInput == "No problem here": # This is an EarthBound reference
                 print(f"Ser dette riktig ut? '{reporter}'")
                 if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
                     break
-            print(testetInput)
+            else:
+                print(testetInput)
 
         while True: # Få raporteringstiden fra bruker. Nesten 1:1 kopi av den i losSak i AapenSak
-            when = [input("Når ble saken raportert? (dag, nummer)\n"), input("Når ble saken raportert? (måned, nummer)\n"), input("Når ble saken raportert? (år, nummer)\n")]
+            when = [input("Når ble saken raportert? (dag, nummer)\n").strip(), input("Når ble saken raportert? (måned, nummer)\n").strip(), input("Når ble saken raportert? (år, nummer)\n").strip()]
             # Sjekk at det er heltall
             notWhole = False
             for i, datePart in enumerate(when):
@@ -150,16 +153,20 @@ def registrerSak():
                 break
 
         while True: # Typen på saken
-            typesak = input("Hva slags type sak er det?\n")
+            typesak = input("Hva slags type sak er det?\n(typene er: annet, internett, strøm og skjerm)\n").strip()
             testetInput = confirmInput(1, 50, "Svaret er for kort", "Svaret er for langt", typesak)
             if testetInput == "No problem here": # This is an EarthBound reference
-                print(f"Ser dette riktig ut? '{typesak}'")
-                if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
-                    break
-            print(testetInput)
+                if typesak.lower() in ["annet", "internett", "strøm", "skjerm"]:
+                    print(f"Ser dette riktig ut? '{typesak}'")
+                    if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
+                        break
+                else:
+                    print("Ukjent type")
+            else:
+                print(testetInput)
 
         while True: # Navn på den som raporterte problemet
-            priority = input("Hvor viktig er det at dette blir fikset? 0 (ikke viktig i det hele tatt) til 5 (VELDIG viktig)\n")
+            priority = input("Hvor viktig er det at dette blir fikset? 0 (ikke viktig i det hele tatt) til 5 (VELDIG viktig)\n").strip()
             testetInput = confirmInput(1, 1, "Tallet er for kort", "Tallet er for langt", priority)
             if testetInput == "No problem here": # This is an EarthBound reference
                 try:
@@ -176,15 +183,17 @@ def registrerSak():
                 print(f"Ser dette riktig ut? '{priority}'")
                 if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
                     break
-            print(testetInput)
+            else:
+                print(testetInput)
 
 
         print(f"Ser dette riktig ut?")
         print(f"Problem: {name}")
         print(f"Innmelder: {reporter}")
         print(f"Prioritet: {priority}")
-        print(desc)
+        print(wrapText(desc, 70))
         print(f"{when[0]}.{when[1]}.{when[2]}")
         print(f"Type: {typesak}")
         if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
+            nySak = AapenSak(name, desc, reporter, when, typesak, priority)
             break

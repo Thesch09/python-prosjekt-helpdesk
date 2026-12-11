@@ -4,7 +4,7 @@ import pytest
 sys.path.insert(1, r"src/")
 
 from sak import AapenSak, saker, registrerSak
-from cliFunksjoner import overview, confirmInput
+from cliFunksjoner import overview, confirmInput, wrapText
 johnSak = AapenSak("Ny Sak", "Dette er en sak.", "John Sak", [27, 11, 2026], "Lapp", 0)
 janeSak = AapenSak("En til Sak", "Dette er en til sak.", "Jane Sak", [27, 11, 2026], "Lapp", 5)
 
@@ -62,3 +62,11 @@ def test_kanDetDelesMed4(num, expect): # The award loosing spinoff to Is it Cake
                          ])
 def test_confirmInput(userInput, expect):
     assert confirmInput(1, 10, "FK", "FL", userInput) == expect
+
+@pytest.mark.parametrize("text, wraplimit, expect",
+                         [
+                             ("Johnathan Text", 10, "YOUR        LONG"),
+                             ("YOUR        LONG", 40, ":) tootoo")
+                         ])
+def test_textWrap(text, wraplimit, expect):
+    assert wrapText(text, wraplimit, True) == expect
