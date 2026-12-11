@@ -19,6 +19,8 @@ def test_sjekkFil(fil, expect):
 @pytest.mark.parametrize("liste, hvor, testExtra, expect",
                          [
                              ([1,2,3,4,5,6,7,8,9,10], r"data/saker.json", None, "lagret"),
-                             ([1,2,3,4,5,6,7,8,9,10], r"data/sake.json", "lagret"),
-                             ([1,2,3,4,5,6,7,8,9,10], r"data/saker.json", "lagret")
+                             ([1,2,3,4,5,6,7,8,9,10], r"data/sake.json", "ja", "lagret"),
+                             ([1,2,3,4,5,6,7,8,9,10], r"data/sker.json", "nope", "ville ikke lagre")
                          ])
+def test_lagreTilFil(liste, hvor, testExtra, expect):
+    assert lagre(liste, hvor, True, testExtra) == expect
