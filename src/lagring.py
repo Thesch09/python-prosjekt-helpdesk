@@ -15,6 +15,21 @@ def lagre(liste, hvor, testMode = False, testExtra = None):
             return "ville ikke lagre"
             print("yes")
     with open(hvor, "w") as filip:
-        filip.write(json.dumps(liste))
+        filip.write(json.dumps(liste, indent = 4))
     return "lagret"
+
+def convertToList(listo, testMode = False):
+    newList = []
+    for item in listo:
+        if item.status == "":
+            continue
+        else:
+            newList.append({"status":item.status, "name":item.name, "desc":item.desc, "reporter":item.reporter, "when":item.when, "type":item.type,"priority":item.priority})
+            if item.status == "løst":
+                newList[-1].update({"løst tid":item.lostTid, "løsning":item.losning})
+
+    if testMode:
+        return "konverterte til liste"
+    return newList
+
 #lagre([1], "a")
