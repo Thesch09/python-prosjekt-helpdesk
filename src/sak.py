@@ -183,7 +183,6 @@ def registrerSak():
                 elif priority > 5:
                     print(f"'{priority}' er mer enn fem")
                     continue
-                print(f"Ser dette riktig ut? '{priority}'")
                 if looksRight(priority) == "cont":
                     break
             else:
@@ -194,7 +193,7 @@ def registrerSak():
         print(f"Problem: {name}")
         print(f"Innmelder: {reporter}")
         print(f"Prioritet: {priority}")
-        print(wrapText(desc, 70))
+        print(wrapText(desc, 40))
         print(f"{when[0]}.{when[1]}.{when[2]}")
         print(f"Type: {typesak}")
         if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:

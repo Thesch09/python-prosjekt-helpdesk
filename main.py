@@ -4,18 +4,15 @@ import os
 
 sys.path.insert(1, r"src/")
 
-#from sak import AapenSak, saker, registrerSak
-from cliFunksjoner import lukkProgram
-#from lagring import  #lagreSaker
+from sak import registrerSak
+from oppstartSlutt import oppstart, lukkProgram, hvaKanMan
 
-#saker = 
+saker = oppstart() 
+input()
 while True:
-    os.system('cls' if os.name == 'nt' else 'clear')
-    print("Hva vil du gjøre?")
-    print("1. Registrer en sak")
-    print("Skriv X for å avslutte")
-    userInput = input().lower().strip()
+    userInput = hvaKanMan()
     if userInput == "x":
-        lukkProgram("egg")
-        print("Ha det!")
+        lukkProgram(saker)
         break
+    elif userInput == "1":
+        registrerSak()
