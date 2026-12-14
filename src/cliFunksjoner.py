@@ -95,3 +95,5 @@ def sortedSearch(listo):
                     break
             else:
                 newList.append(sak)
+
+    newList.extend(doneList)

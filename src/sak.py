@@ -1,4 +1,6 @@
 from cliFunksjoner import confirmInput, wrapText, looksRight
+from lagring import sjekkFil
+import json
 
 saker = []
 
@@ -198,3 +200,19 @@ def registrerSak():
         if input("Ja/Nei\n").lower() in ["ja", "yes", "y", ""]:
             nySak = AapenSak(name, desc, reporter, when, typesak, priority)
             break
+
+def lastInn(fil):
+    global saker
+    if sjekkFil(fil) == "fant ikke filen":
+        print("Den filen finnes ikke og kan derfor ikke bli lastet inn")
+        return "inaccessible file"
+    with open(fil, "r") as jason:
+        listo = json.loads(jason.read())
+
+    for item in listo:
+        if item["status"] == "løst":
+            nySak = LostSak(item["name"], item["desc"], item["reporter"], item["when"], item["type"], item["priority"], item["løst tid"], item["løsning"])
+            continue
+        nySak = AapenSak(item["name"], item["desc"], item["reporter"], item["when"], item["type"], item["priority"])
+
+    return "lastet inn"
