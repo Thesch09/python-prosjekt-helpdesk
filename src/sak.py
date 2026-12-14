@@ -20,6 +20,9 @@ class SakLager:
     def displayInfo(self):
         return "Dette er saklager, du har brukt feil konstruktur i koden"
 
+    def displayDetailedInfo(self):
+        return "Dette er saklager, du har brukt feil konstruktur i koden"
+
 class AapenSak(SakLager):
     def __init__(self, name = str, desc = str, reporter = str, when = list, type = str, priority = int):
         super().__init__(name, desc, reporter, when, type, priority)
@@ -69,6 +72,27 @@ class AapenSak(SakLager):
         self.status = "under arbeid"
         return "Denne saken er nå under arbeid"
 
+    def displayDetailedInfo(self):
+        print(f"{self.name} --- {self.reporter} --- {self.status}")
+        print(f"{self.when[0]}.{self.when[1]}.{self.when[2]} --- [{self.priority}] {self.type}")
+        print(wrapText(self.desc, 40))
+
+        while True:
+            print("Hva vil du gjøre?")
+            print("1. Løs sak")
+            if self.status != "under arbeid":
+                print("2. Start sak")
+            print("Skriv X for å gå tilbake")
+            userInput = input().strip().lower()
+            if userInput == "x":
+                break
+            elif userInput == "1":
+                self.losSak()
+                break
+            elif userInput == "2":
+                self.startSak()
+                break
+
 class LostSak(SakLager):
     def __init__(self, name = str, desc = str, reporter = str, when = list, type = str, priority = int, lostTid = list, losning = str):
         super().__init__(name, desc, reporter, when, type, priority)
@@ -78,6 +102,13 @@ class LostSak(SakLager):
 
     def displayInfo(self):
         return "Denne saken er løst"
+
+    def displayDetailedInfo(self):
+        print(f"{self.name} --- {self.reporter} --- {self.status}")
+        print(f"{self.when[0]}.{self.when[1]}.{self.when[2]} --- [{self.priority}] {self.type}")
+        print(wrapText(self.desc, 40))
+        print(wrapText(self.losning, 40))
+        print(f"{self.lostTid[0]}.{self.lostTid[1]}.{self.lostTid[2]}")
 
 def sjekkDato(liste):
     # Måneden sjekkes først fordi 1) det er enklere å finne ut, 2) måneden er nødvendig for dagen

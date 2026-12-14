@@ -97,3 +97,8 @@ def sortedSearch(listo):
                 newList.append(sak)
 
     newList.extend(doneList)
+
+    for i, sak in enumerate(newList):
+        print(f"{i+1}. [{sak.priority}]{sak.name}: {sak.displayInfo()}")
+
+    return newList
