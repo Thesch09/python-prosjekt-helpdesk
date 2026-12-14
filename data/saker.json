@@ -1,0 +1,60 @@
+[
+    {
+        "status": "\u00e5pen",
+        "name": "Ny Sak",
+        "desc": "Dette er en sak.",
+        "reporter": "John Sak",
+        "when": [
+            27,
+            11,
+            2026
+        ],
+        "type": "Lapp",
+        "priority": 0
+    },
+    {
+        "status": "\u00e5pen",
+        "name": "En til Sak",
+        "desc": "Dette er en til sak.",
+        "reporter": "Jane Sak",
+        "when": [
+            27,
+            11,
+            2026
+        ],
+        "type": "Lapp",
+        "priority": 5
+    },
+    {
+        "status": "\u00e5pen",
+        "name": "Programmet",
+        "desc": "Jeg vet ikke 100% om programmet funker",
+        "reporter": "Theodor Schaathun",
+        "when": [
+            14,
+            12,
+            2026
+        ],
+        "type": "annet",
+        "priority": 1
+    },
+    {
+        "status": "l\u00f8st",
+        "name": "Bugfix",
+        "desc": "Jeg gj\u00f8r en enkel test for \u00e5 sjekke om en visuel bug har blitt fikset og for \u00e5 se hvor bredt 35 tegn er for beskrivelsen n\u00e5r all informasjonen blir vist p\u00e5 slutten",
+        "reporter": "Theodor Schaathun",
+        "when": [
+            14,
+            12,
+            2026
+        ],
+        "type": "annet",
+        "priority": 5,
+        "l\u00f8st tid": [
+            14,
+            12,
+            2026
+        ],
+        "l\u00f8sning": "Det ser bedre ut n\u00e5 enn det gjorde f\u00f8r"
+    }
+]
