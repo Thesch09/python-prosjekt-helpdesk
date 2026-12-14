@@ -1,1 +1,28 @@
-[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+[
+    {
+        "status": "\u00e5pen",
+        "name": "Ny Sak",
+        "desc": "Dette er en sak.",
+        "reporter": "John Sak",
+        "when": [
+            27,
+            11,
+            2026
+        ],
+        "type": "Lapp",
+        "priority": 0
+    },
+    {
+        "status": "\u00e5pen",
+        "name": "En til Sak",
+        "desc": "Dette er en til sak.",
+        "reporter": "Jane Sak",
+        "when": [
+            27,
+            11,
+            2026
+        ],
+        "type": "Lapp",
+        "priority": 5
+    }
+]
